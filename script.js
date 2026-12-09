@@ -131,4 +131,42 @@
     );
     revealEls.forEach((el) => observer.observe(el));
   }
+
+  // 이메일 복사 + 안내 문구
+  const copyBtn = document.getElementById("copyEmail");
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2400);
+  };
+  const fallbackCopy = (text) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  };
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email");
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      } catch (e) {
+        ok = fallbackCopy(email);
+      }
+      showToast(ok ? "이메일 주소가 복사되었습니다." : "복사에 실패했습니다. " + email);
+    });
+  }
 })();
