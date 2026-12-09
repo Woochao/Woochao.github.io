@@ -875,6 +875,13 @@ ol {
 }
 
 @media (max-width: 680px) {
+  .hero__title {
+    font-size: clamp(1.5rem, 7.6vw, 2.5rem);
+    line-height: 1.25;
+  }
+  .hero__accent {
+    white-space: nowrap;
+  }
   .contact-list li {
     flex-direction: column;
     gap: 2px;
