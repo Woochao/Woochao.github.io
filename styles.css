@@ -125,7 +125,7 @@ body {
   font-weight: 400;
   line-height: 1.65;
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -875,6 +875,13 @@ ol {
 }
 
 @media (max-width: 680px) {
+  .contact-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .contact-list__k {
+    min-width: 0;
+  }
   .nav__links {
     display: none;
   }
