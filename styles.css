@@ -740,9 +740,18 @@ ol {
   gap: var(--space-sm);
 }
 .achievements__list li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: baseline;
   color: var(--text-secondary);
   padding-bottom: var(--space-sm);
   border-bottom: 1px solid var(--line-subtle);
+}
+@media (max-width: 680px) {
+  .achievements__list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 .achievements__list li:last-child {
   border-bottom: 0;
